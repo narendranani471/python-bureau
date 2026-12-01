@@ -6,19 +6,17 @@ A responsive, detective-themed practice website with 900 runnable case files:
 - Data Analysis Lab: 300 SQL, pandas, NumPy, Matplotlib, and Seaborn cases, 100 at each difficulty.
 - Data Science & ML: 300 statistics, preprocessing, modeling, and evaluation cases, 100 at each difficulty.
 
-## Animated learning studio
+## Lesson library
 
-The site includes 119 guided lessons: 49 Python, 30 data analysis, and 40 data science / machine learning lessons. All 900 practice cases are linked to a relevant lesson. Lessons are organized into beginner, intermediate, and advanced levels and can be searched by topic.
+[Open the lesson library](https://python-bureau-nanda.frillyflare8.chatgpt.site/#lessons). New learners can start with one of three track introductions, covering a first Python program, reading a dataset, or checking a prediction.
 
-The learning studio opens at Beginner and shows three explicit stages: 36 beginner, 39 intermediate, and 44 advanced lessons across the divisions. Stage cards show completion counts, and the suggested next lesson uses saved progress. Each division follows Beginner → Intermediate → Advanced; lesson pages link back to their level and name the next level when the current stage ends. All levels remain available for review or direct access.
+The library opens on 900 individually titled topic lessons, one for each practice problem. There are 100 beginner, 100 intermediate, and 100 advanced topics in each track. Search by technique, library, or case name, or filter by track and difficulty. Each topic has a shareable address such as `#topic/py-002`.
 
-Every lesson opens in **Simple story** mode: familiar objects, short captions, one small action at a time, a plain-language glossary, and an easy question. All 119 stories have four scenes; the longest caption is 22 words. Stable object identities let toys, apples, cards, and other familiar objects move between groups. The first scene stays still until the learner acts. Playback is gentle by default, with pause, back, next, replay, a slider, extra-slow speed, and reduced-motion support.
+A topic explains the method, traces a worked example, asks a prediction question, and gives the reasoning behind the answer. Students can read the code, open the matching practice workspace, and mark the topic as studied. Selected introductory lessons include experiments with packing, SQL ordering, and sampling variability. Short vocabulary definitions are available where relevant.
 
-The story’s main idea is summarized in a few sentences. An optional explanation connects the analogy to the real concept and its limits. **Code walkthrough** keeps the original technical explanations, code examples, and quizzes available. Story quiz answers have separate storage, while completing either explanation contributes to the same lesson progress. Both are included in progress backups.
+The 119 animated chapters group related topics. They include 49 Python chapters, 30 data analysis chapters, and 40 data science and machine learning chapters. Students can step through a chapter's example on a topic page or open the full chapter for its code, quiz, and practice links. Chapter links open the technical walkthrough. Earlier picture stories remain available as an optional explanation.
 
-Each lesson includes concepts, learning objectives, a code example, four narrated visual steps, a multiple-choice check, and related practice cases. The player supports play/pause, replay, individual steps, a seek slider, and speed selection. Tables, values, bar charts, scatter plots, and flows illustrate the examples; highlighted code lines connect each step to its implementation. Negative bar values use a zero baseline. Reduced-motion preferences are respected, and playback stops when navigating away or hiding the page.
-
-These are guided teaching animations, not execution traces of arbitrary user code. The linked practice workspace runs real Python. Lesson completion is saved locally, separately from case progress, and included in the existing progress export/import. Existing case IDs, drafts, and solved records are preserved.
+Topic study records, chapter completions, and problem progress are stored in the browser and included in progress exports. Run `node verify-classroom.cjs` to check that every case has a heading, explanation, worked example, prediction question, and answer.
 
 ## Run locally
 
@@ -36,7 +34,7 @@ Progress, drafts, and earned XP are stored locally in the browser. Export/import
 
 Run `node verify-curriculum.cjs` to verify all 900 records, unique IDs and titles, required content, and exact per-division and per-level totals. Reference solutions and starter rejection are checked separately through the production browser worker before release.
 
-Run `node verify-lessons.cjs` to check lesson schema, all 476 frames, code-line references, quiz structure, and exact coverage of the 900 problems. All 119 lesson code examples executed successfully using Pyodide 0.27.7 and the production execution harness, including 12 rendered plots. DOM interaction checks cover all 119 routes, 476 frames, quizzes, filters, pagination, playback controls, completion, backup restoration, and preservation of existing drafts. The lesson release has not yet had a live visual browser review.
+Run `node verify-lessons.cjs` to check lesson schema, all 476 frames, code-line references, quiz structure, and exact coverage of the 900 problems. All 119 lesson code examples executed successfully using Pyodide 0.27.7 and the production execution harness, including 12 rendered plots. DOM interaction checks cover all 119 routes, 476 frames, quizzes, filters, pagination, playback controls, completion, backup restoration, and preservation of existing drafts.
 
 Run `node verify-stories.cjs` for complete story coverage, caption lengths, scene shapes, unique object identities, and quiz structure. Separate DOM checks cover the 119 simple stories, all 476 scenes, both explanation modes, object motion, playback, reduced motion, and backup restoration.
 
